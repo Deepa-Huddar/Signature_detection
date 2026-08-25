@@ -1,0 +1,9 @@
+opencv-python
+torch==2.13.0
+fastapi
+uvicorn
+python-multipart
+pdf2image>=1.16.0
+Pillow>=9.0.0
+PyMuPDF>=1.21.0
+torchvision==0.28.0

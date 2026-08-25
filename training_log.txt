@@ -1,0 +1,2100 @@
+2026-08-17 17:09:09,958 - INFO - ============================================================
+2026-08-17 17:09:09,958 - INFO - Starting SSD300 Training for Signature Detection
+2026-08-17 17:09:09,958 - INFO - ============================================================
+2026-08-17 17:09:09,959 - INFO - Device: cpu
+2026-08-17 17:09:09,959 - INFO - Image Directory: C:\Users\mkman\OneDrive\Documents\Deepa_tech\Signatrure_images\image_signatures
+2026-08-17 17:09:09,959 - INFO - XML Directory: C:\Users\mkman\OneDrive\Documents\Deepa_tech\Signatrure_images\annotated_data
+2026-08-17 17:09:09,959 - INFO - 
+--- Loading Dataset ---
+2026-08-17 17:09:09,964 - INFO - Dataset initialized with 18 samples
+2026-08-17 17:09:09,965 - INFO - Total samples: 18
+2026-08-17 17:09:09,965 - INFO - Training samples: 14
+2026-08-17 17:09:09,965 - INFO - Validation samples: 4
+2026-08-17 17:09:09,965 - INFO - Train batches: 4
+2026-08-17 17:09:09,965 - INFO - 
+--- Creating Model ---
+2026-08-17 17:09:09,965 - INFO - Creating SSD300 model with 2 classes
+2026-08-17 17:09:11,082 - INFO - 
+--- Setting up Optimizer ---
+2026-08-17 17:09:11,083 - INFO - Optimizer: SGD (lr=0.001, momentum=0.9)
+2026-08-17 17:09:11,083 - INFO - Learning Rate Scheduler: StepLR (step_size=10, gamma=0.5)
+2026-08-17 17:09:11,083 - INFO - 
+--- Starting Training ---
+2026-08-17 17:09:11,083 - INFO - 
+Epoch 1/50
+2026-08-17 17:09:11,083 - INFO - Learning Rate: 0.001000
+2026-08-17 17:09:14,100 - ERROR - Error loading sample 2: No bounding boxes were found in the sample
+2026-08-17 17:09:14,101 - ERROR - Error loading sample 8: No bounding boxes were found in the sample
+2026-08-17 17:09:14,116 - ERROR - Training error: Caught ValueError in DataLoader worker process 0.
+Original Traceback (most recent call last):
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torchvision\transforms\v2\_utils.py", line 163, in get_bounding_boxes
+    return next(inpt for inpt in flat_inputs if isinstance(inpt, tv_tensors.BoundingBoxes))
+StopIteration
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\utils\data\_utils\worker.py", line 374, in _worker_loop
+    data = fetcher.fetch(index)  # type: ignore[possibly-undefined]
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\utils\data\_utils\fetch.py", line 52, in fetch
+    data = self.dataset.__getitems__(possibly_batched_index)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\utils\data\dataset.py", line 443, in __getitems__
+    return [self.dataset[self.indices[idx]] for idx in indices]
+            ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\Python code\model_training\training.py", line 147, in __getitem__
+    image, target = self.transform(image, target)
+                    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\nn\modules\module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\nn\modules\module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torchvision\transforms\v2\_container.py", line 52, in forward
+    outputs = transform(*inputs)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\nn\modules\module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\nn\modules\module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torchvision\transforms\v2\_misc.py", line 440, in forward
+    boxes = get_bounding_boxes(flat_inputs)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torchvision\transforms\v2\_utils.py", line 165, in get_bounding_boxes
+    raise ValueError("No bounding boxes were found in the sample")
+ValueError: No bounding boxes were found in the sample
+Traceback (most recent call last):
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\Python code\model_training\training.py", line 370, in main
+    train_loss = train_one_epoch(model, train_loader, optimizer, Config.DEVICE, epoch, Config.NUM_EPOCHS)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\Python code\model_training\training.py", line 224, in train_one_epoch
+    for batch_idx, (images, targets) in enumerate(data_loader):
+                                        ~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\utils\data\dataloader.py", line 725, in __next__
+    data = self._next_data()
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\utils\data\dataloader.py", line 1529, in _next_data
+    return self._process_data(data, worker_id)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\utils\data\dataloader.py", line 1567, in _process_data
+    data.reraise()
+    ~~~~~~~~~~~~^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\_utils.py", line 794, in reraise
+    raise exception
+ValueError: Caught ValueError in DataLoader worker process 0.
+Original Traceback (most recent call last):
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torchvision\transforms\v2\_utils.py", line 163, in get_bounding_boxes
+    return next(inpt for inpt in flat_inputs if isinstance(inpt, tv_tensors.BoundingBoxes))
+StopIteration
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\utils\data\_utils\worker.py", line 374, in _worker_loop
+    data = fetcher.fetch(index)  # type: ignore[possibly-undefined]
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\utils\data\_utils\fetch.py", line 52, in fetch
+    data = self.dataset.__getitems__(possibly_batched_index)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\utils\data\dataset.py", line 443, in __getitems__
+    return [self.dataset[self.indices[idx]] for idx in indices]
+            ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\Python code\model_training\training.py", line 147, in __getitem__
+    image, target = self.transform(image, target)
+                    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\nn\modules\module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\nn\modules\module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torchvision\transforms\v2\_container.py", line 52, in forward
+    outputs = transform(*inputs)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\nn\modules\module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\nn\modules\module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torchvision\transforms\v2\_misc.py", line 440, in forward
+    boxes = get_bounding_boxes(flat_inputs)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torchvision\transforms\v2\_utils.py", line 165, in get_bounding_boxes
+    raise ValueError("No bounding boxes were found in the sample")
+ValueError: No bounding boxes were found in the sample
+
+2026-08-17 17:10:35,709 - INFO - ============================================================
+2026-08-17 17:10:35,710 - INFO - Starting SSD300 Training for Signature Detection
+2026-08-17 17:10:35,710 - INFO - ============================================================
+2026-08-17 17:10:35,710 - INFO - Device: cpu
+2026-08-17 17:10:35,711 - INFO - Image Directory: C:\Users\mkman\OneDrive\Documents\Deepa_tech\Signatrure_images\image_signatures
+2026-08-17 17:10:35,711 - INFO - XML Directory: C:\Users\mkman\OneDrive\Documents\Deepa_tech\Signatrure_images\annotated_data
+2026-08-17 17:10:35,712 - INFO - 
+--- Loading Dataset ---
+2026-08-17 17:10:35,712 - INFO - Dataset initialized with 18 samples
+2026-08-17 17:10:35,712 - INFO - Total samples: 18
+2026-08-17 17:10:35,713 - INFO - Training samples: 14
+2026-08-17 17:10:35,713 - INFO - Validation samples: 4
+2026-08-17 17:10:35,713 - INFO - Train batches: 4
+2026-08-17 17:10:35,714 - INFO - 
+--- Creating Model ---
+2026-08-17 17:10:35,714 - INFO - Creating SSD300 model with 2 classes
+2026-08-17 17:10:36,757 - INFO - 
+--- Setting up Optimizer ---
+2026-08-17 17:10:36,758 - INFO - Optimizer: SGD (lr=0.001, momentum=0.9)
+2026-08-17 17:10:36,758 - INFO - Learning Rate Scheduler: StepLR (step_size=10, gamma=0.5)
+2026-08-17 17:10:36,759 - INFO - 
+--- Starting Training ---
+2026-08-17 17:10:36,759 - INFO - 
+Epoch 1/50
+2026-08-17 17:10:36,759 - INFO - Learning Rate: 0.001000
+2026-08-17 17:10:39,662 - ERROR - Error loading sample 15: No bounding boxes were found in the sample
+2026-08-17 17:10:39,662 - ERROR - Error loading sample 12: No bounding boxes were found in the sample
+2026-08-17 17:10:39,667 - ERROR - Training error: Caught ValueError in DataLoader worker process 0.
+Original Traceback (most recent call last):
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torchvision\transforms\v2\_utils.py", line 163, in get_bounding_boxes
+    return next(inpt for inpt in flat_inputs if isinstance(inpt, tv_tensors.BoundingBoxes))
+StopIteration
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\utils\data\_utils\worker.py", line 374, in _worker_loop
+    data = fetcher.fetch(index)  # type: ignore[possibly-undefined]
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\utils\data\_utils\fetch.py", line 52, in fetch
+    data = self.dataset.__getitems__(possibly_batched_index)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\utils\data\dataset.py", line 443, in __getitems__
+    return [self.dataset[self.indices[idx]] for idx in indices]
+            ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\Python code\model_training\training.py", line 147, in __getitem__
+    image, target = self.transform(image, target)
+                    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\nn\modules\module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\nn\modules\module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torchvision\transforms\v2\_container.py", line 52, in forward
+    outputs = transform(*inputs)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\nn\modules\module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\nn\modules\module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torchvision\transforms\v2\_misc.py", line 440, in forward
+    boxes = get_bounding_boxes(flat_inputs)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torchvision\transforms\v2\_utils.py", line 165, in get_bounding_boxes
+    raise ValueError("No bounding boxes were found in the sample")
+ValueError: No bounding boxes were found in the sample
+Traceback (most recent call last):
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\Python code\model_training\training.py", line 370, in main
+    train_loss = train_one_epoch(model, train_loader, optimizer, Config.DEVICE, epoch, Config.NUM_EPOCHS)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\Python code\model_training\training.py", line 224, in train_one_epoch
+    for batch_idx, (images, targets) in enumerate(data_loader):
+                                        ~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\utils\data\dataloader.py", line 725, in __next__
+    data = self._next_data()
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\utils\data\dataloader.py", line 1529, in _next_data
+    return self._process_data(data, worker_id)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\utils\data\dataloader.py", line 1567, in _process_data
+    data.reraise()
+    ~~~~~~~~~~~~^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\_utils.py", line 794, in reraise
+    raise exception
+ValueError: Caught ValueError in DataLoader worker process 0.
+Original Traceback (most recent call last):
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torchvision\transforms\v2\_utils.py", line 163, in get_bounding_boxes
+    return next(inpt for inpt in flat_inputs if isinstance(inpt, tv_tensors.BoundingBoxes))
+StopIteration
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\utils\data\_utils\worker.py", line 374, in _worker_loop
+    data = fetcher.fetch(index)  # type: ignore[possibly-undefined]
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\utils\data\_utils\fetch.py", line 52, in fetch
+    data = self.dataset.__getitems__(possibly_batched_index)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\utils\data\dataset.py", line 443, in __getitems__
+    return [self.dataset[self.indices[idx]] for idx in indices]
+            ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\Python code\model_training\training.py", line 147, in __getitem__
+    image, target = self.transform(image, target)
+                    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\nn\modules\module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\nn\modules\module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torchvision\transforms\v2\_container.py", line 52, in forward
+    outputs = transform(*inputs)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\nn\modules\module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\nn\modules\module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torchvision\transforms\v2\_misc.py", line 440, in forward
+    boxes = get_bounding_boxes(flat_inputs)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torchvision\transforms\v2\_utils.py", line 165, in get_bounding_boxes
+    raise ValueError("No bounding boxes were found in the sample")
+ValueError: No bounding boxes were found in the sample
+
+2026-08-17 17:11:27,219 - INFO - ============================================================
+2026-08-17 17:11:27,220 - INFO - Starting SSD300 Training for Signature Detection
+2026-08-17 17:11:27,220 - INFO - ============================================================
+2026-08-17 17:11:27,220 - INFO - Device: cpu
+2026-08-17 17:11:27,220 - INFO - Image Directory: C:\Users\mkman\OneDrive\Documents\Deepa_tech\Signatrure_images\image_signatures
+2026-08-17 17:11:27,221 - INFO - XML Directory: C:\Users\mkman\OneDrive\Documents\Deepa_tech\Signatrure_images\annotated_data
+2026-08-17 17:11:27,221 - INFO - 
+--- Loading Dataset ---
+2026-08-17 17:11:27,222 - INFO - Dataset initialized with 18 samples
+2026-08-17 17:11:27,222 - INFO - Total samples: 18
+2026-08-17 17:11:27,222 - INFO - Training samples: 14
+2026-08-17 17:11:27,223 - INFO - Validation samples: 4
+2026-08-17 17:11:27,223 - INFO - Train batches: 4
+2026-08-17 17:11:27,224 - INFO - 
+--- Creating Model ---
+2026-08-17 17:11:27,224 - INFO - Creating SSD300 model with 2 classes
+2026-08-17 17:11:28,209 - INFO - 
+--- Setting up Optimizer ---
+2026-08-17 17:11:28,209 - INFO - Optimizer: SGD (lr=0.001, momentum=0.9)
+2026-08-17 17:11:28,210 - INFO - Learning Rate Scheduler: StepLR (step_size=10, gamma=0.5)
+2026-08-17 17:11:28,210 - INFO - 
+--- Starting Training ---
+2026-08-17 17:11:28,210 - INFO - 
+Epoch 1/50
+2026-08-17 17:11:28,211 - INFO - Learning Rate: 0.001000
+2026-08-17 17:11:31,032 - ERROR - Error loading sample 6: No bounding boxes were found in the sample
+2026-08-17 17:11:31,037 - ERROR - Training error: Caught ValueError in DataLoader worker process 0.
+Original Traceback (most recent call last):
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torchvision\transforms\v2\_utils.py", line 163, in get_bounding_boxes
+    return next(inpt for inpt in flat_inputs if isinstance(inpt, tv_tensors.BoundingBoxes))
+StopIteration
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\utils\data\_utils\worker.py", line 374, in _worker_loop
+    data = fetcher.fetch(index)  # type: ignore[possibly-undefined]
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\utils\data\_utils\fetch.py", line 52, in fetch
+    data = self.dataset.__getitems__(possibly_batched_index)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\utils\data\dataset.py", line 443, in __getitems__
+    return [self.dataset[self.indices[idx]] for idx in indices]
+            ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\Python code\model_training\training.py", line 147, in __getitem__
+    image, target = self.transform(image, target)
+                    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\nn\modules\module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\nn\modules\module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torchvision\transforms\v2\_container.py", line 52, in forward
+    outputs = transform(*inputs)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\nn\modules\module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\nn\modules\module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torchvision\transforms\v2\_misc.py", line 440, in forward
+    boxes = get_bounding_boxes(flat_inputs)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torchvision\transforms\v2\_utils.py", line 165, in get_bounding_boxes
+    raise ValueError("No bounding boxes were found in the sample")
+ValueError: No bounding boxes were found in the sample
+Traceback (most recent call last):
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\Python code\model_training\training.py", line 370, in main
+    train_loss = train_one_epoch(model, train_loader, optimizer, Config.DEVICE, epoch, Config.NUM_EPOCHS)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\Python code\model_training\training.py", line 224, in train_one_epoch
+    for batch_idx, (images, targets) in enumerate(data_loader):
+                                        ~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\utils\data\dataloader.py", line 725, in __next__
+    data = self._next_data()
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\utils\data\dataloader.py", line 1529, in _next_data
+    return self._process_data(data, worker_id)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\utils\data\dataloader.py", line 1567, in _process_data
+    data.reraise()
+    ~~~~~~~~~~~~^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\_utils.py", line 794, in reraise
+    raise exception
+ValueError: Caught ValueError in DataLoader worker process 0.
+Original Traceback (most recent call last):
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torchvision\transforms\v2\_utils.py", line 163, in get_bounding_boxes
+    return next(inpt for inpt in flat_inputs if isinstance(inpt, tv_tensors.BoundingBoxes))
+StopIteration
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\utils\data\_utils\worker.py", line 374, in _worker_loop
+    data = fetcher.fetch(index)  # type: ignore[possibly-undefined]
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\utils\data\_utils\fetch.py", line 52, in fetch
+    data = self.dataset.__getitems__(possibly_batched_index)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\utils\data\dataset.py", line 443, in __getitems__
+    return [self.dataset[self.indices[idx]] for idx in indices]
+            ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\Python code\model_training\training.py", line 147, in __getitem__
+    image, target = self.transform(image, target)
+                    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\nn\modules\module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\nn\modules\module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torchvision\transforms\v2\_container.py", line 52, in forward
+    outputs = transform(*inputs)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\nn\modules\module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\nn\modules\module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torchvision\transforms\v2\_misc.py", line 440, in forward
+    boxes = get_bounding_boxes(flat_inputs)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torchvision\transforms\v2\_utils.py", line 165, in get_bounding_boxes
+    raise ValueError("No bounding boxes were found in the sample")
+ValueError: No bounding boxes were found in the sample
+
+2026-08-17 17:12:44,630 - INFO - ============================================================
+2026-08-17 17:12:44,630 - INFO - Starting SSD300 Training for Signature Detection
+2026-08-17 17:12:44,631 - INFO - ============================================================
+2026-08-17 17:12:44,631 - INFO - Device: cpu
+2026-08-17 17:12:44,631 - INFO - Image Directory: C:\Users\mkman\OneDrive\Documents\Deepa_tech\Signatrure_images\image_signatures
+2026-08-17 17:12:44,632 - INFO - XML Directory: C:\Users\mkman\OneDrive\Documents\Deepa_tech\Signatrure_images\annotated_data
+2026-08-17 17:12:44,632 - INFO - 
+--- Loading Dataset ---
+2026-08-17 17:12:44,632 - INFO - Dataset initialized with 18 samples
+2026-08-17 17:12:44,633 - INFO - Total samples: 18
+2026-08-17 17:12:44,633 - INFO - Training samples: 14
+2026-08-17 17:12:44,633 - INFO - Validation samples: 4
+2026-08-17 17:12:44,634 - INFO - Train batches: 4
+2026-08-17 17:12:44,634 - INFO - 
+--- Creating Model ---
+2026-08-17 17:12:44,634 - INFO - Creating SSD300 model with 2 classes
+2026-08-17 17:12:45,583 - INFO - 
+--- Setting up Optimizer ---
+2026-08-17 17:12:45,584 - INFO - Optimizer: SGD (lr=0.001, momentum=0.9)
+2026-08-17 17:12:45,585 - INFO - Learning Rate Scheduler: StepLR (step_size=10, gamma=0.5)
+2026-08-17 17:12:45,585 - INFO - 
+--- Starting Training ---
+2026-08-17 17:12:45,585 - INFO - 
+Epoch 1/50
+2026-08-17 17:12:45,585 - INFO - Learning Rate: 0.001000
+2026-08-17 17:12:48,354 - ERROR - Error loading sample 1: No bounding boxes were found in the sample
+2026-08-17 17:12:48,359 - ERROR - Training error: Caught ValueError in DataLoader worker process 0.
+Original Traceback (most recent call last):
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torchvision\transforms\v2\_utils.py", line 163, in get_bounding_boxes
+    return next(inpt for inpt in flat_inputs if isinstance(inpt, tv_tensors.BoundingBoxes))
+StopIteration
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\utils\data\_utils\worker.py", line 374, in _worker_loop
+    data = fetcher.fetch(index)  # type: ignore[possibly-undefined]
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\utils\data\_utils\fetch.py", line 52, in fetch
+    data = self.dataset.__getitems__(possibly_batched_index)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\utils\data\dataset.py", line 443, in __getitems__
+    return [self.dataset[self.indices[idx]] for idx in indices]
+            ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\Python code\model_training\training.py", line 149, in __getitem__
+    image, target = self.transform(image, target)
+                    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\nn\modules\module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\nn\modules\module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torchvision\transforms\v2\_container.py", line 52, in forward
+    outputs = transform(*inputs)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\nn\modules\module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\nn\modules\module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torchvision\transforms\v2\_misc.py", line 440, in forward
+    boxes = get_bounding_boxes(flat_inputs)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torchvision\transforms\v2\_utils.py", line 165, in get_bounding_boxes
+    raise ValueError("No bounding boxes were found in the sample")
+ValueError: No bounding boxes were found in the sample
+Traceback (most recent call last):
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\Python code\model_training\training.py", line 372, in main
+    train_loss = train_one_epoch(model, train_loader, optimizer, Config.DEVICE, epoch, Config.NUM_EPOCHS)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\Python code\model_training\training.py", line 226, in train_one_epoch
+    for batch_idx, (images, targets) in enumerate(data_loader):
+                                        ~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\utils\data\dataloader.py", line 725, in __next__
+    data = self._next_data()
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\utils\data\dataloader.py", line 1529, in _next_data
+    return self._process_data(data, worker_id)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\utils\data\dataloader.py", line 1567, in _process_data
+    data.reraise()
+    ~~~~~~~~~~~~^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\_utils.py", line 794, in reraise
+    raise exception
+ValueError: Caught ValueError in DataLoader worker process 0.
+Original Traceback (most recent call last):
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torchvision\transforms\v2\_utils.py", line 163, in get_bounding_boxes
+    return next(inpt for inpt in flat_inputs if isinstance(inpt, tv_tensors.BoundingBoxes))
+StopIteration
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\utils\data\_utils\worker.py", line 374, in _worker_loop
+    data = fetcher.fetch(index)  # type: ignore[possibly-undefined]
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\utils\data\_utils\fetch.py", line 52, in fetch
+    data = self.dataset.__getitems__(possibly_batched_index)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\utils\data\dataset.py", line 443, in __getitems__
+    return [self.dataset[self.indices[idx]] for idx in indices]
+            ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\Python code\model_training\training.py", line 149, in __getitem__
+    image, target = self.transform(image, target)
+                    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\nn\modules\module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\nn\modules\module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torchvision\transforms\v2\_container.py", line 52, in forward
+    outputs = transform(*inputs)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\nn\modules\module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\nn\modules\module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torchvision\transforms\v2\_misc.py", line 440, in forward
+    boxes = get_bounding_boxes(flat_inputs)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torchvision\transforms\v2\_utils.py", line 165, in get_bounding_boxes
+    raise ValueError("No bounding boxes were found in the sample")
+ValueError: No bounding boxes were found in the sample
+
+2026-08-17 17:13:24,778 - INFO - ============================================================
+2026-08-17 17:13:24,778 - INFO - Starting SSD300 Training for Signature Detection
+2026-08-17 17:13:24,779 - INFO - ============================================================
+2026-08-17 17:13:24,779 - INFO - Device: cpu
+2026-08-17 17:13:24,779 - INFO - Image Directory: C:\Users\mkman\OneDrive\Documents\Deepa_tech\Signatrure_images\image_signatures
+2026-08-17 17:13:24,779 - INFO - XML Directory: C:\Users\mkman\OneDrive\Documents\Deepa_tech\Signatrure_images\annotated_data
+2026-08-17 17:13:24,780 - INFO - 
+--- Loading Dataset ---
+2026-08-17 17:13:24,780 - INFO - Dataset initialized with 18 samples
+2026-08-17 17:13:24,781 - INFO - Total samples: 18
+2026-08-17 17:13:24,781 - INFO - Training samples: 14
+2026-08-17 17:13:24,781 - INFO - Validation samples: 4
+2026-08-17 17:13:24,782 - INFO - Train batches: 4
+2026-08-17 17:13:24,782 - INFO - 
+--- Creating Model ---
+2026-08-17 17:13:24,782 - INFO - Creating SSD300 model with 2 classes
+2026-08-17 17:13:25,860 - INFO - 
+--- Setting up Optimizer ---
+2026-08-17 17:13:25,861 - INFO - Optimizer: SGD (lr=0.001, momentum=0.9)
+2026-08-17 17:13:25,861 - INFO - Learning Rate Scheduler: StepLR (step_size=10, gamma=0.5)
+2026-08-17 17:13:25,862 - INFO - 
+--- Starting Training ---
+2026-08-17 17:13:25,862 - INFO - 
+Epoch 1/50
+2026-08-17 17:13:25,862 - INFO - Learning Rate: 0.001000
+2026-08-17 17:13:28,767 - ERROR - Error loading sample 0: No bounding boxes were found in the sample 1_page_1
+Traceback (most recent call last):
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torchvision\transforms\v2\_utils.py", line 163, in get_bounding_boxes
+    return next(inpt for inpt in flat_inputs if isinstance(inpt, tv_tensors.BoundingBoxes))
+StopIteration
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\Python code\model_training\training.py", line 149, in __getitem__
+    image, target = self.transform(image, target)
+                    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\nn\modules\module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\nn\modules\module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torchvision\transforms\v2\_container.py", line 52, in forward
+    outputs = transform(*inputs)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\nn\modules\module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\nn\modules\module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torchvision\transforms\v2\_misc.py", line 440, in forward
+    boxes = get_bounding_boxes(flat_inputs)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torchvision\transforms\v2\_utils.py", line 165, in get_bounding_boxes
+    raise ValueError("No bounding boxes were found in the sample")
+ValueError: No bounding boxes were found in the sample
+2026-08-17 17:13:28,774 - ERROR - Training error: Caught ValueError in DataLoader worker process 0.
+Original Traceback (most recent call last):
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torchvision\transforms\v2\_utils.py", line 163, in get_bounding_boxes
+    return next(inpt for inpt in flat_inputs if isinstance(inpt, tv_tensors.BoundingBoxes))
+StopIteration
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\utils\data\_utils\worker.py", line 374, in _worker_loop
+    data = fetcher.fetch(index)  # type: ignore[possibly-undefined]
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\utils\data\_utils\fetch.py", line 52, in fetch
+    data = self.dataset.__getitems__(possibly_batched_index)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\utils\data\dataset.py", line 443, in __getitems__
+    return [self.dataset[self.indices[idx]] for idx in indices]
+            ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\Python code\model_training\training.py", line 149, in __getitem__
+    image, target = self.transform(image, target)
+                    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\nn\modules\module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\nn\modules\module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torchvision\transforms\v2\_container.py", line 52, in forward
+    outputs = transform(*inputs)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\nn\modules\module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\nn\modules\module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torchvision\transforms\v2\_misc.py", line 440, in forward
+    boxes = get_bounding_boxes(flat_inputs)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torchvision\transforms\v2\_utils.py", line 165, in get_bounding_boxes
+    raise ValueError("No bounding boxes were found in the sample")
+ValueError: No bounding boxes were found in the sample
+Traceback (most recent call last):
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\Python code\model_training\training.py", line 372, in main
+    train_loss = train_one_epoch(model, train_loader, optimizer, Config.DEVICE, epoch, Config.NUM_EPOCHS)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\Python code\model_training\training.py", line 226, in train_one_epoch
+    for batch_idx, (images, targets) in enumerate(data_loader):
+                                        ~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\utils\data\dataloader.py", line 725, in __next__
+    data = self._next_data()
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\utils\data\dataloader.py", line 1529, in _next_data
+    return self._process_data(data, worker_id)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\utils\data\dataloader.py", line 1567, in _process_data
+    data.reraise()
+    ~~~~~~~~~~~~^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\_utils.py", line 794, in reraise
+    raise exception
+ValueError: Caught ValueError in DataLoader worker process 0.
+Original Traceback (most recent call last):
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torchvision\transforms\v2\_utils.py", line 163, in get_bounding_boxes
+    return next(inpt for inpt in flat_inputs if isinstance(inpt, tv_tensors.BoundingBoxes))
+StopIteration
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\utils\data\_utils\worker.py", line 374, in _worker_loop
+    data = fetcher.fetch(index)  # type: ignore[possibly-undefined]
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\utils\data\_utils\fetch.py", line 52, in fetch
+    data = self.dataset.__getitems__(possibly_batched_index)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\utils\data\dataset.py", line 443, in __getitems__
+    return [self.dataset[self.indices[idx]] for idx in indices]
+            ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\Python code\model_training\training.py", line 149, in __getitem__
+    image, target = self.transform(image, target)
+                    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\nn\modules\module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\nn\modules\module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torchvision\transforms\v2\_container.py", line 52, in forward
+    outputs = transform(*inputs)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\nn\modules\module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\nn\modules\module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torchvision\transforms\v2\_misc.py", line 440, in forward
+    boxes = get_bounding_boxes(flat_inputs)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torchvision\transforms\v2\_utils.py", line 165, in get_bounding_boxes
+    raise ValueError("No bounding boxes were found in the sample")
+ValueError: No bounding boxes were found in the sample
+
+2026-08-17 17:13:45,733 - INFO - ============================================================
+2026-08-17 17:13:45,733 - INFO - Starting SSD300 Training for Signature Detection
+2026-08-17 17:13:45,734 - INFO - ============================================================
+2026-08-17 17:13:45,734 - INFO - Device: cpu
+2026-08-17 17:13:45,734 - INFO - Image Directory: C:\Users\mkman\OneDrive\Documents\Deepa_tech\Signatrure_images\image_signatures
+2026-08-17 17:13:45,734 - INFO - XML Directory: C:\Users\mkman\OneDrive\Documents\Deepa_tech\Signatrure_images\annotated_data
+2026-08-17 17:13:45,734 - INFO - 
+--- Loading Dataset ---
+2026-08-17 17:13:45,734 - INFO - Dataset initialized with 18 samples
+2026-08-17 17:13:45,735 - INFO - Total samples: 18
+2026-08-17 17:13:45,735 - INFO - Training samples: 14
+2026-08-17 17:13:45,735 - INFO - Validation samples: 4
+2026-08-17 17:13:45,735 - INFO - Train batches: 4
+2026-08-17 17:13:45,736 - INFO - 
+--- Creating Model ---
+2026-08-17 17:13:45,736 - INFO - Creating SSD300 model with 2 classes
+2026-08-17 17:13:46,690 - INFO - 
+--- Setting up Optimizer ---
+2026-08-17 17:13:46,691 - INFO - Optimizer: SGD (lr=0.001, momentum=0.9)
+2026-08-17 17:13:46,691 - INFO - Learning Rate Scheduler: StepLR (step_size=10, gamma=0.5)
+2026-08-17 17:13:46,691 - INFO - 
+--- Starting Training ---
+2026-08-17 17:13:46,691 - INFO - 
+Epoch 1/50
+2026-08-17 17:13:46,691 - INFO - Learning Rate: 0.001000
+2026-08-17 17:13:49,470 - ERROR - Error loading sample 16: No bounding boxes were found in the sample 56_page_1
+2026-08-17 17:13:49,474 - ERROR - Training error: Caught ValueError in DataLoader worker process 0.
+Original Traceback (most recent call last):
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torchvision\transforms\v2\_utils.py", line 163, in get_bounding_boxes
+    return next(inpt for inpt in flat_inputs if isinstance(inpt, tv_tensors.BoundingBoxes))
+StopIteration
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\utils\data\_utils\worker.py", line 374, in _worker_loop
+    data = fetcher.fetch(index)  # type: ignore[possibly-undefined]
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\utils\data\_utils\fetch.py", line 52, in fetch
+    data = self.dataset.__getitems__(possibly_batched_index)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\utils\data\dataset.py", line 443, in __getitems__
+    return [self.dataset[self.indices[idx]] for idx in indices]
+            ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\Python code\model_training\training.py", line 149, in __getitem__
+    image, target = self.transform(image, target)
+                    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\nn\modules\module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\nn\modules\module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torchvision\transforms\v2\_container.py", line 52, in forward
+    outputs = transform(*inputs)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\nn\modules\module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\nn\modules\module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torchvision\transforms\v2\_misc.py", line 440, in forward
+    boxes = get_bounding_boxes(flat_inputs)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torchvision\transforms\v2\_utils.py", line 165, in get_bounding_boxes
+    raise ValueError("No bounding boxes were found in the sample")
+ValueError: No bounding boxes were found in the sample
+Traceback (most recent call last):
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\Python code\model_training\training.py", line 372, in main
+    train_loss = train_one_epoch(model, train_loader, optimizer, Config.DEVICE, epoch, Config.NUM_EPOCHS)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\Python code\model_training\training.py", line 226, in train_one_epoch
+    for batch_idx, (images, targets) in enumerate(data_loader):
+                                        ~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\utils\data\dataloader.py", line 725, in __next__
+    data = self._next_data()
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\utils\data\dataloader.py", line 1529, in _next_data
+    return self._process_data(data, worker_id)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\utils\data\dataloader.py", line 1567, in _process_data
+    data.reraise()
+    ~~~~~~~~~~~~^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\_utils.py", line 794, in reraise
+    raise exception
+ValueError: Caught ValueError in DataLoader worker process 0.
+Original Traceback (most recent call last):
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torchvision\transforms\v2\_utils.py", line 163, in get_bounding_boxes
+    return next(inpt for inpt in flat_inputs if isinstance(inpt, tv_tensors.BoundingBoxes))
+StopIteration
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\utils\data\_utils\worker.py", line 374, in _worker_loop
+    data = fetcher.fetch(index)  # type: ignore[possibly-undefined]
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\utils\data\_utils\fetch.py", line 52, in fetch
+    data = self.dataset.__getitems__(possibly_batched_index)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\utils\data\dataset.py", line 443, in __getitems__
+    return [self.dataset[self.indices[idx]] for idx in indices]
+            ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\Python code\model_training\training.py", line 149, in __getitem__
+    image, target = self.transform(image, target)
+                    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\nn\modules\module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\nn\modules\module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torchvision\transforms\v2\_container.py", line 52, in forward
+    outputs = transform(*inputs)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\nn\modules\module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\nn\modules\module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torchvision\transforms\v2\_misc.py", line 440, in forward
+    boxes = get_bounding_boxes(flat_inputs)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torchvision\transforms\v2\_utils.py", line 165, in get_bounding_boxes
+    raise ValueError("No bounding boxes were found in the sample")
+ValueError: No bounding boxes were found in the sample
+
+2026-08-17 17:15:11,045 - INFO - ============================================================
+2026-08-17 17:15:11,046 - INFO - Starting SSD300 Training for Signature Detection
+2026-08-17 17:15:11,046 - INFO - ============================================================
+2026-08-17 17:15:11,046 - INFO - Device: cpu
+2026-08-17 17:15:11,046 - INFO - Image Directory: C:\Users\mkman\OneDrive\Documents\Deepa_tech\Signatrure_images\image_signatures
+2026-08-17 17:15:11,047 - INFO - XML Directory: C:\Users\mkman\OneDrive\Documents\Deepa_tech\Signatrure_images\annotated_data
+2026-08-17 17:15:11,047 - INFO - 
+--- Loading Dataset ---
+2026-08-17 17:15:11,048 - INFO - Dataset initialized with 18 samples
+2026-08-17 17:15:11,048 - INFO - Total samples: 18
+2026-08-17 17:15:11,048 - INFO - Training samples: 14
+2026-08-17 17:15:11,048 - INFO - Validation samples: 4
+2026-08-17 17:15:11,049 - INFO - Train batches: 4
+2026-08-17 17:15:11,049 - INFO - 
+--- Creating Model ---
+2026-08-17 17:15:11,050 - INFO - Creating SSD300 model with 2 classes
+2026-08-17 17:15:12,021 - INFO - 
+--- Setting up Optimizer ---
+2026-08-17 17:15:12,021 - INFO - Optimizer: SGD (lr=0.001, momentum=0.9)
+2026-08-17 17:15:12,022 - INFO - Learning Rate Scheduler: StepLR (step_size=10, gamma=0.5)
+2026-08-17 17:15:12,022 - INFO - 
+--- Starting Training ---
+2026-08-17 17:15:12,022 - INFO - 
+Epoch 1/50
+2026-08-17 17:15:12,022 - INFO - Learning Rate: 0.001000
+2026-08-17 17:15:14,828 - ERROR - Error loading sample 3: No bounding boxes were found in the sample 42_page_1
+2026-08-17 17:15:14,832 - ERROR - Training error: Caught ValueError in DataLoader worker process 0.
+Original Traceback (most recent call last):
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torchvision\transforms\v2\_utils.py", line 163, in get_bounding_boxes
+    return next(inpt for inpt in flat_inputs if isinstance(inpt, tv_tensors.BoundingBoxes))
+StopIteration
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\utils\data\_utils\worker.py", line 374, in _worker_loop
+    data = fetcher.fetch(index)  # type: ignore[possibly-undefined]
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\utils\data\_utils\fetch.py", line 52, in fetch
+    data = self.dataset.__getitems__(possibly_batched_index)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\utils\data\dataset.py", line 443, in __getitems__
+    return [self.dataset[self.indices[idx]] for idx in indices]
+            ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\Python code\model_training\training.py", line 149, in __getitem__
+    image, target = self.transform(image, target)
+                    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\nn\modules\module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\nn\modules\module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torchvision\transforms\v2\_container.py", line 52, in forward
+    outputs = transform(*inputs)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\nn\modules\module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\nn\modules\module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torchvision\transforms\v2\_misc.py", line 440, in forward
+    boxes = get_bounding_boxes(flat_inputs)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torchvision\transforms\v2\_utils.py", line 165, in get_bounding_boxes
+    raise ValueError("No bounding boxes were found in the sample")
+ValueError: No bounding boxes were found in the sample
+Traceback (most recent call last):
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\Python code\model_training\training.py", line 373, in main
+    train_loss = train_one_epoch(model, train_loader, optimizer, Config.DEVICE, epoch, Config.NUM_EPOCHS)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\Python code\model_training\training.py", line 227, in train_one_epoch
+    for batch_idx, (images, targets) in enumerate(data_loader):
+                                        ~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\utils\data\dataloader.py", line 725, in __next__
+    data = self._next_data()
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\utils\data\dataloader.py", line 1529, in _next_data
+    return self._process_data(data, worker_id)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\utils\data\dataloader.py", line 1567, in _process_data
+    data.reraise()
+    ~~~~~~~~~~~~^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\_utils.py", line 794, in reraise
+    raise exception
+ValueError: Caught ValueError in DataLoader worker process 0.
+Original Traceback (most recent call last):
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torchvision\transforms\v2\_utils.py", line 163, in get_bounding_boxes
+    return next(inpt for inpt in flat_inputs if isinstance(inpt, tv_tensors.BoundingBoxes))
+StopIteration
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\utils\data\_utils\worker.py", line 374, in _worker_loop
+    data = fetcher.fetch(index)  # type: ignore[possibly-undefined]
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\utils\data\_utils\fetch.py", line 52, in fetch
+    data = self.dataset.__getitems__(possibly_batched_index)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\utils\data\dataset.py", line 443, in __getitems__
+    return [self.dataset[self.indices[idx]] for idx in indices]
+            ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\Python code\model_training\training.py", line 149, in __getitem__
+    image, target = self.transform(image, target)
+                    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\nn\modules\module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\nn\modules\module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torchvision\transforms\v2\_container.py", line 52, in forward
+    outputs = transform(*inputs)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\nn\modules\module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\nn\modules\module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torchvision\transforms\v2\_misc.py", line 440, in forward
+    boxes = get_bounding_boxes(flat_inputs)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torchvision\transforms\v2\_utils.py", line 165, in get_bounding_boxes
+    raise ValueError("No bounding boxes were found in the sample")
+ValueError: No bounding boxes were found in the sample
+
+2026-08-17 17:16:44,674 - INFO - ============================================================
+2026-08-17 17:16:44,675 - INFO - Starting SSD300 Training for Signature Detection
+2026-08-17 17:16:44,675 - INFO - ============================================================
+2026-08-17 17:16:44,675 - INFO - Device: cpu
+2026-08-17 17:16:44,676 - INFO - Image Directory: C:\Users\mkman\OneDrive\Documents\Deepa_tech\Signatrure_images\image_signatures
+2026-08-17 17:16:44,676 - INFO - XML Directory: C:\Users\mkman\OneDrive\Documents\Deepa_tech\Signatrure_images\annotated_data
+2026-08-17 17:16:44,676 - INFO - 
+--- Loading Dataset ---
+2026-08-17 17:16:44,677 - INFO - Dataset initialized with 1 samples
+2026-08-17 17:16:44,678 - INFO - Total samples: 1
+2026-08-17 17:16:44,678 - INFO - Training samples: 0
+2026-08-17 17:16:44,678 - INFO - Validation samples: 1
+2026-08-17 17:17:21,629 - INFO - ============================================================
+2026-08-17 17:17:21,629 - INFO - Starting SSD300 Training for Signature Detection
+2026-08-17 17:17:21,630 - INFO - ============================================================
+2026-08-17 17:17:21,630 - INFO - Device: cpu
+2026-08-17 17:17:21,630 - INFO - Image Directory: C:\Users\mkman\OneDrive\Documents\Deepa_tech\Signatrure_images\image_signatures
+2026-08-17 17:17:21,630 - INFO - XML Directory: C:\Users\mkman\OneDrive\Documents\Deepa_tech\Signatrure_images\annotated_data
+2026-08-17 17:17:21,631 - INFO - 
+--- Loading Dataset ---
+2026-08-17 17:17:21,631 - INFO - Dataset initialized with 1 samples
+2026-08-17 17:17:21,632 - INFO - Total samples: 1
+2026-08-17 17:17:21,632 - INFO - Training samples: 1
+2026-08-17 17:17:21,632 - INFO - Validation samples: 0
+2026-08-17 17:17:21,633 - INFO - Train batches: 1
+2026-08-17 17:17:21,633 - INFO - 
+--- Creating Model ---
+2026-08-17 17:17:21,633 - INFO - Creating SSD300 model with 2 classes
+2026-08-17 17:17:22,589 - INFO - 
+--- Setting up Optimizer ---
+2026-08-17 17:17:22,590 - INFO - Optimizer: SGD (lr=0.001, momentum=0.9)
+2026-08-17 17:17:22,591 - INFO - Learning Rate Scheduler: StepLR (step_size=10, gamma=0.5)
+2026-08-17 17:17:22,591 - INFO - 
+--- Starting Training ---
+2026-08-17 17:17:22,591 - INFO - 
+Epoch 1/50
+2026-08-17 17:17:22,591 - INFO - Learning Rate: 0.001000
+2026-08-17 17:17:25,550 - ERROR - Error loading sample 0: No bounding boxes were found in the sample 1_page_1
+2026-08-17 17:17:25,554 - ERROR - Training error: Caught ValueError in DataLoader worker process 0.
+Original Traceback (most recent call last):
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torchvision\transforms\v2\_utils.py", line 163, in get_bounding_boxes
+    return next(inpt for inpt in flat_inputs if isinstance(inpt, tv_tensors.BoundingBoxes))
+StopIteration
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\utils\data\_utils\worker.py", line 374, in _worker_loop
+    data = fetcher.fetch(index)  # type: ignore[possibly-undefined]
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\utils\data\_utils\fetch.py", line 52, in fetch
+    data = self.dataset.__getitems__(possibly_batched_index)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\utils\data\dataset.py", line 443, in __getitems__
+    return [self.dataset[self.indices[idx]] for idx in indices]
+            ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\Python code\model_training\training.py", line 149, in __getitem__
+    image, target = self.transform(image, target)
+                    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\nn\modules\module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\nn\modules\module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torchvision\transforms\v2\_container.py", line 52, in forward
+    outputs = transform(*inputs)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\nn\modules\module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\nn\modules\module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torchvision\transforms\v2\_misc.py", line 440, in forward
+    boxes = get_bounding_boxes(flat_inputs)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torchvision\transforms\v2\_utils.py", line 165, in get_bounding_boxes
+    raise ValueError("No bounding boxes were found in the sample")
+ValueError: No bounding boxes were found in the sample
+Traceback (most recent call last):
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\Python code\model_training\training.py", line 373, in main
+    train_loss = train_one_epoch(model, train_loader, optimizer, Config.DEVICE, epoch, Config.NUM_EPOCHS)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\Python code\model_training\training.py", line 227, in train_one_epoch
+    for batch_idx, (images, targets) in enumerate(data_loader):
+                                        ~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\utils\data\dataloader.py", line 725, in __next__
+    data = self._next_data()
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\utils\data\dataloader.py", line 1529, in _next_data
+    return self._process_data(data, worker_id)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\utils\data\dataloader.py", line 1567, in _process_data
+    data.reraise()
+    ~~~~~~~~~~~~^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\_utils.py", line 794, in reraise
+    raise exception
+ValueError: Caught ValueError in DataLoader worker process 0.
+Original Traceback (most recent call last):
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torchvision\transforms\v2\_utils.py", line 163, in get_bounding_boxes
+    return next(inpt for inpt in flat_inputs if isinstance(inpt, tv_tensors.BoundingBoxes))
+StopIteration
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\utils\data\_utils\worker.py", line 374, in _worker_loop
+    data = fetcher.fetch(index)  # type: ignore[possibly-undefined]
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\utils\data\_utils\fetch.py", line 52, in fetch
+    data = self.dataset.__getitems__(possibly_batched_index)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\utils\data\dataset.py", line 443, in __getitems__
+    return [self.dataset[self.indices[idx]] for idx in indices]
+            ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\Python code\model_training\training.py", line 149, in __getitem__
+    image, target = self.transform(image, target)
+                    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\nn\modules\module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\nn\modules\module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torchvision\transforms\v2\_container.py", line 52, in forward
+    outputs = transform(*inputs)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\nn\modules\module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\nn\modules\module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torchvision\transforms\v2\_misc.py", line 440, in forward
+    boxes = get_bounding_boxes(flat_inputs)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torchvision\transforms\v2\_utils.py", line 165, in get_bounding_boxes
+    raise ValueError("No bounding boxes were found in the sample")
+ValueError: No bounding boxes were found in the sample
+
+2026-08-17 17:19:10,353 - INFO - ============================================================
+2026-08-17 17:19:10,354 - INFO - Starting SSD300 Training for Signature Detection
+2026-08-17 17:19:10,354 - INFO - ============================================================
+2026-08-17 17:19:10,354 - INFO - Device: cpu
+2026-08-17 17:19:10,355 - INFO - Image Directory: C:\Users\mkman\OneDrive\Documents\Deepa_tech\Signatrure_images\image_signatures
+2026-08-17 17:19:10,355 - INFO - XML Directory: C:\Users\mkman\OneDrive\Documents\Deepa_tech\Signatrure_images\annotated_data
+2026-08-17 17:19:10,355 - INFO - 
+--- Loading Dataset ---
+2026-08-17 17:19:10,356 - INFO - Dataset initialized with 1 samples
+2026-08-17 17:19:10,356 - INFO - Total samples: 1
+2026-08-17 17:19:10,357 - INFO - Training samples: 1
+2026-08-17 17:19:10,357 - INFO - Validation samples: 0
+2026-08-17 17:19:10,357 - INFO - Train batches: 1
+2026-08-17 17:19:10,358 - INFO - 
+--- Creating Model ---
+2026-08-17 17:19:10,358 - INFO - Creating SSD300 model with 2 classes
+2026-08-17 17:19:11,329 - INFO - 
+--- Setting up Optimizer ---
+2026-08-17 17:19:11,329 - INFO - Optimizer: SGD (lr=0.001, momentum=0.9)
+2026-08-17 17:19:11,330 - INFO - Learning Rate Scheduler: StepLR (step_size=10, gamma=0.5)
+2026-08-17 17:19:11,330 - INFO - 
+--- Starting Training ---
+2026-08-17 17:19:11,330 - INFO - 
+Epoch 1/50
+2026-08-17 17:19:11,331 - INFO - Learning Rate: 0.001000
+2026-08-17 17:19:14,150 - ERROR - Error loading sample 0: No bounding boxes were found in the sample 1_page_1
+2026-08-17 17:19:14,155 - ERROR - Training error: Caught ValueError in DataLoader worker process 0.
+Original Traceback (most recent call last):
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torchvision\transforms\v2\_utils.py", line 163, in get_bounding_boxes
+    return next(inpt for inpt in flat_inputs if isinstance(inpt, tv_tensors.BoundingBoxes))
+StopIteration
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\utils\data\_utils\worker.py", line 374, in _worker_loop
+    data = fetcher.fetch(index)  # type: ignore[possibly-undefined]
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\utils\data\_utils\fetch.py", line 52, in fetch
+    data = self.dataset.__getitems__(possibly_batched_index)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\utils\data\dataset.py", line 443, in __getitems__
+    return [self.dataset[self.indices[idx]] for idx in indices]
+            ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\Python code\model_training\training.py", line 149, in __getitem__
+    image, target = self.transform(image, target)
+                    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\nn\modules\module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\nn\modules\module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torchvision\transforms\v2\_container.py", line 52, in forward
+    outputs = transform(*inputs)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\nn\modules\module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\nn\modules\module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torchvision\transforms\v2\_misc.py", line 440, in forward
+    boxes = get_bounding_boxes(flat_inputs)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torchvision\transforms\v2\_utils.py", line 165, in get_bounding_boxes
+    raise ValueError("No bounding boxes were found in the sample")
+ValueError: No bounding boxes were found in the sample
+Traceback (most recent call last):
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\Python code\model_training\training.py", line 373, in main
+    train_loss = train_one_epoch(model, train_loader, optimizer, Config.DEVICE, epoch, Config.NUM_EPOCHS)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\Python code\model_training\training.py", line 227, in train_one_epoch
+    for batch_idx, (images, targets) in enumerate(data_loader):
+                                        ~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\utils\data\dataloader.py", line 725, in __next__
+    data = self._next_data()
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\utils\data\dataloader.py", line 1529, in _next_data
+    return self._process_data(data, worker_id)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\utils\data\dataloader.py", line 1567, in _process_data
+    data.reraise()
+    ~~~~~~~~~~~~^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\_utils.py", line 794, in reraise
+    raise exception
+ValueError: Caught ValueError in DataLoader worker process 0.
+Original Traceback (most recent call last):
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torchvision\transforms\v2\_utils.py", line 163, in get_bounding_boxes
+    return next(inpt for inpt in flat_inputs if isinstance(inpt, tv_tensors.BoundingBoxes))
+StopIteration
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\utils\data\_utils\worker.py", line 374, in _worker_loop
+    data = fetcher.fetch(index)  # type: ignore[possibly-undefined]
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\utils\data\_utils\fetch.py", line 52, in fetch
+    data = self.dataset.__getitems__(possibly_batched_index)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\utils\data\dataset.py", line 443, in __getitems__
+    return [self.dataset[self.indices[idx]] for idx in indices]
+            ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\Python code\model_training\training.py", line 149, in __getitem__
+    image, target = self.transform(image, target)
+                    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\nn\modules\module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\nn\modules\module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torchvision\transforms\v2\_container.py", line 52, in forward
+    outputs = transform(*inputs)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\nn\modules\module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\nn\modules\module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torchvision\transforms\v2\_misc.py", line 440, in forward
+    boxes = get_bounding_boxes(flat_inputs)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torchvision\transforms\v2\_utils.py", line 165, in get_bounding_boxes
+    raise ValueError("No bounding boxes were found in the sample")
+ValueError: No bounding boxes were found in the sample
+
+2026-08-17 17:39:59,171 - INFO - ============================================================
+2026-08-17 17:39:59,172 - INFO - Starting SSD300 Training for Signature Detection
+2026-08-17 17:39:59,172 - INFO - ============================================================
+2026-08-17 17:39:59,172 - INFO - Device: cpu
+2026-08-17 17:39:59,172 - INFO - Image Directory: C:\Users\mkman\OneDrive\Documents\Deepa_tech\Signatrure_images\image_signatures
+2026-08-17 17:39:59,173 - INFO - XML Directory: C:\Users\mkman\OneDrive\Documents\Deepa_tech\Signatrure_images\annotated_data
+2026-08-17 17:39:59,173 - INFO - 
+--- Loading Dataset ---
+2026-08-17 17:39:59,174 - INFO - Dataset initialized with 1 samples
+2026-08-17 17:39:59,174 - INFO - Total training samples: 1
+2026-08-17 17:39:59,174 - INFO - Train batches: 1
+2026-08-17 17:39:59,175 - INFO - 
+--- Creating Model ---
+2026-08-17 17:39:59,175 - INFO - Creating SSD300 model with 2 classes
+2026-08-17 17:40:00,156 - INFO - 
+--- Setting up Optimizer ---
+2026-08-17 17:40:00,157 - INFO - Optimizer: SGD (lr=0.001, momentum=0.9)
+2026-08-17 17:40:00,157 - INFO - Learning Rate Scheduler: StepLR (step_size=10, gamma=0.5)
+2026-08-17 17:40:00,158 - INFO - 
+--- Starting Training ---
+2026-08-17 17:40:00,158 - INFO - 
+Epoch 1/1
+2026-08-17 17:40:00,158 - INFO - Learning Rate: 0.001000
+2026-08-17 17:40:03,152 - ERROR - Error loading sample 0: No bounding boxes were found in the sample 1_page_1
+2026-08-17 17:40:03,157 - ERROR - Training error: Caught ValueError in DataLoader worker process 0.
+Original Traceback (most recent call last):
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torchvision\transforms\v2\_utils.py", line 163, in get_bounding_boxes
+    return next(inpt for inpt in flat_inputs if isinstance(inpt, tv_tensors.BoundingBoxes))
+StopIteration
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\utils\data\_utils\worker.py", line 374, in _worker_loop
+    data = fetcher.fetch(index)  # type: ignore[possibly-undefined]
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\utils\data\_utils\fetch.py", line 54, in fetch
+    data = [self.dataset[idx] for idx in possibly_batched_index]
+            ~~~~~~~~~~~~^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\Python code\model_training\training.py", line 141, in __getitem__
+    image, target = self.transform(image, target)
+                    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\nn\modules\module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\nn\modules\module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torchvision\transforms\v2\_container.py", line 52, in forward
+    outputs = transform(*inputs)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\nn\modules\module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\nn\modules\module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torchvision\transforms\v2\_misc.py", line 440, in forward
+    boxes = get_bounding_boxes(flat_inputs)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torchvision\transforms\v2\_utils.py", line 165, in get_bounding_boxes
+    raise ValueError("No bounding boxes were found in the sample")
+ValueError: No bounding boxes were found in the sample
+Traceback (most recent call last):
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\Python code\model_training\training.py", line 310, in main
+    train_loss = train_one_epoch(model, train_loader, optimizer, Config.DEVICE, epoch, Config.NUM_EPOCHS)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\Python code\model_training\training.py", line 210, in train_one_epoch
+    for batch_idx, (images, targets) in enumerate(data_loader):
+                                        ~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\utils\data\dataloader.py", line 725, in __next__
+    data = self._next_data()
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\utils\data\dataloader.py", line 1529, in _next_data
+    return self._process_data(data, worker_id)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\utils\data\dataloader.py", line 1567, in _process_data
+    data.reraise()
+    ~~~~~~~~~~~~^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\_utils.py", line 794, in reraise
+    raise exception
+ValueError: Caught ValueError in DataLoader worker process 0.
+Original Traceback (most recent call last):
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torchvision\transforms\v2\_utils.py", line 163, in get_bounding_boxes
+    return next(inpt for inpt in flat_inputs if isinstance(inpt, tv_tensors.BoundingBoxes))
+StopIteration
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\utils\data\_utils\worker.py", line 374, in _worker_loop
+    data = fetcher.fetch(index)  # type: ignore[possibly-undefined]
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\utils\data\_utils\fetch.py", line 54, in fetch
+    data = [self.dataset[idx] for idx in possibly_batched_index]
+            ~~~~~~~~~~~~^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\Python code\model_training\training.py", line 141, in __getitem__
+    image, target = self.transform(image, target)
+                    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\nn\modules\module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\nn\modules\module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torchvision\transforms\v2\_container.py", line 52, in forward
+    outputs = transform(*inputs)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\nn\modules\module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\nn\modules\module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torchvision\transforms\v2\_misc.py", line 440, in forward
+    boxes = get_bounding_boxes(flat_inputs)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torchvision\transforms\v2\_utils.py", line 165, in get_bounding_boxes
+    raise ValueError("No bounding boxes were found in the sample")
+ValueError: No bounding boxes were found in the sample
+
+2026-08-18 10:16:39,855 - INFO - ============================================================
+2026-08-18 10:16:39,856 - INFO - Starting SSD300 Training for Signature Detection
+2026-08-18 10:16:39,856 - INFO - ============================================================
+2026-08-18 10:16:39,856 - INFO - Device: cpu
+2026-08-18 10:16:39,856 - INFO - Image Directory: C:\Users\mkman\OneDrive\Documents\Deepa_tech\Signatrure_images\image_signatures
+2026-08-18 10:16:39,857 - INFO - XML Directory: C:\Users\mkman\OneDrive\Documents\Deepa_tech\Signatrure_images\annotated_data
+2026-08-18 10:16:39,857 - INFO - 
+--- Loading Dataset ---
+2026-08-18 10:16:39,858 - INFO - Dataset initialized with 1 samples
+2026-08-18 10:16:39,858 - INFO - Total training samples: 1
+2026-08-18 10:16:39,858 - INFO - Train batches: 1
+2026-08-18 10:16:39,858 - INFO - 
+--- Creating Model ---
+2026-08-18 10:16:39,859 - INFO - Creating SSD300 model with 2 classes
+2026-08-18 10:16:42,380 - INFO - 
+--- Setting up Optimizer ---
+2026-08-18 10:16:42,381 - INFO - Optimizer: SGD (lr=0.001, momentum=0.9)
+2026-08-18 10:16:42,381 - INFO - Learning Rate Scheduler: StepLR (step_size=10, gamma=0.5)
+2026-08-18 10:16:42,382 - INFO - 
+--- Starting Training ---
+2026-08-18 10:16:42,382 - INFO - 
+Epoch 1/1
+2026-08-18 10:16:42,382 - INFO - Learning Rate: 0.001000
+2026-08-18 10:16:47,487 - ERROR - Error loading sample 0: No bounding boxes were found in the sample 1_page_1
+2026-08-18 10:16:47,546 - ERROR - Training error: Caught ValueError in DataLoader worker process 0.
+Original Traceback (most recent call last):
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torchvision\transforms\v2\_utils.py", line 163, in get_bounding_boxes
+    return next(inpt for inpt in flat_inputs if isinstance(inpt, tv_tensors.BoundingBoxes))
+StopIteration
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\utils\data\_utils\worker.py", line 374, in _worker_loop
+    data = fetcher.fetch(index)  # type: ignore[possibly-undefined]
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\utils\data\_utils\fetch.py", line 54, in fetch
+    data = [self.dataset[idx] for idx in possibly_batched_index]
+            ~~~~~~~~~~~~^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\Python code\model_training\training.py", line 141, in __getitem__
+    image, target = self.transform(image, target)
+                    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\nn\modules\module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\nn\modules\module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torchvision\transforms\v2\_container.py", line 52, in forward
+    outputs = transform(*inputs)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\nn\modules\module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\nn\modules\module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torchvision\transforms\v2\_misc.py", line 440, in forward
+    boxes = get_bounding_boxes(flat_inputs)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torchvision\transforms\v2\_utils.py", line 165, in get_bounding_boxes
+    raise ValueError("No bounding boxes were found in the sample")
+ValueError: No bounding boxes were found in the sample
+Traceback (most recent call last):
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\Python code\model_training\training.py", line 310, in main
+    train_loss = train_one_epoch(model, train_loader, optimizer, Config.DEVICE, epoch, Config.NUM_EPOCHS)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\Python code\model_training\training.py", line 210, in train_one_epoch
+    for batch_idx, (images, targets) in enumerate(data_loader):
+                                        ~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\utils\data\dataloader.py", line 725, in __next__
+    data = self._next_data()
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\utils\data\dataloader.py", line 1529, in _next_data
+    return self._process_data(data, worker_id)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\utils\data\dataloader.py", line 1567, in _process_data
+    data.reraise()
+    ~~~~~~~~~~~~^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\_utils.py", line 794, in reraise
+    raise exception
+ValueError: Caught ValueError in DataLoader worker process 0.
+Original Traceback (most recent call last):
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torchvision\transforms\v2\_utils.py", line 163, in get_bounding_boxes
+    return next(inpt for inpt in flat_inputs if isinstance(inpt, tv_tensors.BoundingBoxes))
+StopIteration
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\utils\data\_utils\worker.py", line 374, in _worker_loop
+    data = fetcher.fetch(index)  # type: ignore[possibly-undefined]
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\utils\data\_utils\fetch.py", line 54, in fetch
+    data = [self.dataset[idx] for idx in possibly_batched_index]
+            ~~~~~~~~~~~~^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\Python code\model_training\training.py", line 141, in __getitem__
+    image, target = self.transform(image, target)
+                    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\nn\modules\module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\nn\modules\module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torchvision\transforms\v2\_container.py", line 52, in forward
+    outputs = transform(*inputs)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\nn\modules\module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\nn\modules\module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torchvision\transforms\v2\_misc.py", line 440, in forward
+    boxes = get_bounding_boxes(flat_inputs)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torchvision\transforms\v2\_utils.py", line 165, in get_bounding_boxes
+    raise ValueError("No bounding boxes were found in the sample")
+ValueError: No bounding boxes were found in the sample
+
+2026-08-18 10:25:00,682 - INFO - ============================================================
+2026-08-18 10:25:00,682 - INFO - Starting SSD300 Training for Signature Detection
+2026-08-18 10:25:00,682 - INFO - ============================================================
+2026-08-18 10:25:00,683 - INFO - Device: cpu
+2026-08-18 10:25:00,683 - INFO - Image Directory: C:\Users\mkman\OneDrive\Documents\Deepa_tech\Signatrure_images\image_signatures
+2026-08-18 10:25:00,683 - INFO - XML Directory: C:\Users\mkman\OneDrive\Documents\Deepa_tech\Signatrure_images\annotated_data
+2026-08-18 10:25:00,684 - INFO - 
+--- Loading Dataset ---
+2026-08-18 10:25:00,684 - INFO - Dataset initialized with 1 samples
+2026-08-18 10:25:00,684 - INFO - Total training samples: 1
+2026-08-18 10:25:00,685 - INFO - Train batches: 1
+2026-08-18 10:25:00,685 - INFO - 
+--- Creating Model ---
+2026-08-18 10:25:00,685 - INFO - Creating SSD300 model with 2 classes
+2026-08-18 10:25:01,638 - INFO - 
+--- Setting up Optimizer ---
+2026-08-18 10:25:01,638 - INFO - Optimizer: SGD (lr=0.001, momentum=0.9)
+2026-08-18 10:25:01,639 - INFO - Learning Rate Scheduler: StepLR (step_size=10, gamma=0.5)
+2026-08-18 10:25:01,643 - INFO - 
+--- Starting Training ---
+2026-08-18 10:25:01,643 - INFO - 
+Epoch 1/1
+2026-08-18 10:25:01,643 - INFO - Learning Rate: 0.001000
+2026-08-18 10:25:04,419 - ERROR - Error loading sample 0: No bounding boxes were found in the sample 1_page_1
+2026-08-18 10:25:04,424 - ERROR - Training error: Caught ValueError in DataLoader worker process 0.
+Original Traceback (most recent call last):
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torchvision\transforms\v2\_utils.py", line 163, in get_bounding_boxes
+    return next(inpt for inpt in flat_inputs if isinstance(inpt, tv_tensors.BoundingBoxes))
+StopIteration
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\utils\data\_utils\worker.py", line 374, in _worker_loop
+    data = fetcher.fetch(index)  # type: ignore[possibly-undefined]
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\utils\data\_utils\fetch.py", line 54, in fetch
+    data = [self.dataset[idx] for idx in possibly_batched_index]
+            ~~~~~~~~~~~~^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\Python code\model_training\training.py", line 177, in __getitem__
+    image, target = self.transform(image, target)
+                    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\nn\modules\module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\nn\modules\module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torchvision\transforms\v2\_container.py", line 52, in forward
+    outputs = transform(*inputs)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\Python code\model_training\training.py", line 196, in __call__
+    return transforms.SanitizeBoundingBoxes()(image, target)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\nn\modules\module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\nn\modules\module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torchvision\transforms\v2\_misc.py", line 440, in forward
+    boxes = get_bounding_boxes(flat_inputs)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torchvision\transforms\v2\_utils.py", line 165, in get_bounding_boxes
+    raise ValueError("No bounding boxes were found in the sample")
+ValueError: No bounding boxes were found in the sample
+Traceback (most recent call last):
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\Python code\model_training\training.py", line 353, in main
+    train_loss = train_one_epoch(model, train_loader, optimizer, Config.DEVICE, epoch, Config.NUM_EPOCHS)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\Python code\model_training\training.py", line 253, in train_one_epoch
+    for batch_idx, (images, targets) in enumerate(data_loader):
+                                        ~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\utils\data\dataloader.py", line 725, in __next__
+    data = self._next_data()
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\utils\data\dataloader.py", line 1529, in _next_data
+    return self._process_data(data, worker_id)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\utils\data\dataloader.py", line 1567, in _process_data
+    data.reraise()
+    ~~~~~~~~~~~~^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\_utils.py", line 794, in reraise
+    raise exception
+ValueError: Caught ValueError in DataLoader worker process 0.
+Original Traceback (most recent call last):
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torchvision\transforms\v2\_utils.py", line 163, in get_bounding_boxes
+    return next(inpt for inpt in flat_inputs if isinstance(inpt, tv_tensors.BoundingBoxes))
+StopIteration
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\utils\data\_utils\worker.py", line 374, in _worker_loop
+    data = fetcher.fetch(index)  # type: ignore[possibly-undefined]
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\utils\data\_utils\fetch.py", line 54, in fetch
+    data = [self.dataset[idx] for idx in possibly_batched_index]
+            ~~~~~~~~~~~~^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\Python code\model_training\training.py", line 177, in __getitem__
+    image, target = self.transform(image, target)
+                    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\nn\modules\module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\nn\modules\module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torchvision\transforms\v2\_container.py", line 52, in forward
+    outputs = transform(*inputs)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\Python code\model_training\training.py", line 196, in __call__
+    return transforms.SanitizeBoundingBoxes()(image, target)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\nn\modules\module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\nn\modules\module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torchvision\transforms\v2\_misc.py", line 440, in forward
+    boxes = get_bounding_boxes(flat_inputs)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torchvision\transforms\v2\_utils.py", line 165, in get_bounding_boxes
+    raise ValueError("No bounding boxes were found in the sample")
+ValueError: No bounding boxes were found in the sample
+
+2026-08-18 10:37:51,811 - INFO - ============================================================
+2026-08-18 10:37:51,811 - INFO - Starting SSD300 Training for Signature Detection
+2026-08-18 10:37:51,812 - INFO - ============================================================
+2026-08-18 10:37:51,812 - INFO - Device: cpu
+2026-08-18 10:37:51,812 - INFO - Image Directory: C:\Users\mkman\OneDrive\Documents\Deepa_tech\Signatrure_images\image_signatures
+2026-08-18 10:37:51,812 - INFO - XML Directory: C:\Users\mkman\OneDrive\Documents\Deepa_tech\Signatrure_images\annotated_data
+2026-08-18 10:37:51,813 - INFO - 
+--- Loading Dataset ---
+2026-08-18 10:37:51,821 - INFO - Dataset initialized with 1 samples
+2026-08-18 10:37:51,821 - INFO - Total training samples: 1
+2026-08-18 10:37:51,821 - INFO - Train batches: 1
+2026-08-18 10:37:51,822 - INFO - 
+--- Creating Model ---
+2026-08-18 10:37:51,822 - INFO - Creating SSD300 model with 2 classes
+2026-08-18 10:37:52,833 - INFO - 
+--- Setting up Optimizer ---
+2026-08-18 10:37:52,834 - INFO - Optimizer: SGD (lr=0.001, momentum=0.9)
+2026-08-18 10:37:52,834 - INFO - Learning Rate Scheduler: StepLR (step_size=10, gamma=0.5)
+2026-08-18 10:37:52,835 - INFO - 
+--- Starting Training ---
+2026-08-18 10:37:52,835 - INFO - 
+Epoch 1/1
+2026-08-18 10:37:52,835 - INFO - Learning Rate: 0.001000
+2026-08-18 10:37:55,811 - ERROR - Error loading sample 0: No bounding boxes were found in the sample 1_page_1
+2026-08-18 10:37:55,862 - ERROR - Training error: Caught ValueError in DataLoader worker process 0.
+Original Traceback (most recent call last):
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torchvision\transforms\v2\_utils.py", line 163, in get_bounding_boxes
+    return next(inpt for inpt in flat_inputs if isinstance(inpt, tv_tensors.BoundingBoxes))
+StopIteration
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\utils\data\_utils\worker.py", line 374, in _worker_loop
+    data = fetcher.fetch(index)  # type: ignore[possibly-undefined]
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\utils\data\_utils\fetch.py", line 54, in fetch
+    data = [self.dataset[idx] for idx in possibly_batched_index]
+            ~~~~~~~~~~~~^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\Python code\model_training\training.py", line 177, in __getitem__
+    image, target = self.transform(image, target)
+                    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\nn\modules\module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\nn\modules\module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torchvision\transforms\v2\_container.py", line 52, in forward
+    outputs = transform(*inputs)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\Python code\model_training\training.py", line 197, in __call__
+    return transforms.SanitizeBoundingBoxes()(image, target)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\nn\modules\module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\nn\modules\module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torchvision\transforms\v2\_misc.py", line 440, in forward
+    boxes = get_bounding_boxes(flat_inputs)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torchvision\transforms\v2\_utils.py", line 165, in get_bounding_boxes
+    raise ValueError("No bounding boxes were found in the sample")
+ValueError: No bounding boxes were found in the sample
+Traceback (most recent call last):
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\Python code\model_training\training.py", line 354, in main
+    train_loss = train_one_epoch(model, train_loader, optimizer, Config.DEVICE, epoch, Config.NUM_EPOCHS)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\Python code\model_training\training.py", line 254, in train_one_epoch
+    for batch_idx, (images, targets) in enumerate(data_loader):
+                                        ~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\utils\data\dataloader.py", line 725, in __next__
+    data = self._next_data()
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\utils\data\dataloader.py", line 1529, in _next_data
+    return self._process_data(data, worker_id)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\utils\data\dataloader.py", line 1567, in _process_data
+    data.reraise()
+    ~~~~~~~~~~~~^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\_utils.py", line 794, in reraise
+    raise exception
+ValueError: Caught ValueError in DataLoader worker process 0.
+Original Traceback (most recent call last):
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torchvision\transforms\v2\_utils.py", line 163, in get_bounding_boxes
+    return next(inpt for inpt in flat_inputs if isinstance(inpt, tv_tensors.BoundingBoxes))
+StopIteration
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\utils\data\_utils\worker.py", line 374, in _worker_loop
+    data = fetcher.fetch(index)  # type: ignore[possibly-undefined]
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\utils\data\_utils\fetch.py", line 54, in fetch
+    data = [self.dataset[idx] for idx in possibly_batched_index]
+            ~~~~~~~~~~~~^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\Python code\model_training\training.py", line 177, in __getitem__
+    image, target = self.transform(image, target)
+                    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\nn\modules\module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\nn\modules\module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torchvision\transforms\v2\_container.py", line 52, in forward
+    outputs = transform(*inputs)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\Python code\model_training\training.py", line 197, in __call__
+    return transforms.SanitizeBoundingBoxes()(image, target)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\nn\modules\module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\nn\modules\module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torchvision\transforms\v2\_misc.py", line 440, in forward
+    boxes = get_bounding_boxes(flat_inputs)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torchvision\transforms\v2\_utils.py", line 165, in get_bounding_boxes
+    raise ValueError("No bounding boxes were found in the sample")
+ValueError: No bounding boxes were found in the sample
+
+2026-08-18 10:38:23,575 - INFO - ============================================================
+2026-08-18 10:38:23,576 - INFO - Starting SSD300 Training for Signature Detection
+2026-08-18 10:38:23,576 - INFO - ============================================================
+2026-08-18 10:38:23,576 - INFO - Device: cpu
+2026-08-18 10:38:23,577 - INFO - Image Directory: C:\Users\mkman\OneDrive\Documents\Deepa_tech\Signatrure_images\image_signatures
+2026-08-18 10:38:23,577 - INFO - XML Directory: C:\Users\mkman\OneDrive\Documents\Deepa_tech\Signatrure_images\annotated_data
+2026-08-18 10:38:23,577 - INFO - 
+--- Loading Dataset ---
+2026-08-18 10:38:23,578 - INFO - Dataset initialized with 1 samples
+2026-08-18 10:38:23,578 - INFO - Total training samples: 1
+2026-08-18 10:38:23,579 - INFO - Train batches: 1
+2026-08-18 10:38:23,579 - INFO - 
+--- Creating Model ---
+2026-08-18 10:38:23,579 - INFO - Creating SSD300 model with 2 classes
+2026-08-18 10:38:24,545 - INFO - 
+--- Setting up Optimizer ---
+2026-08-18 10:38:24,546 - INFO - Optimizer: SGD (lr=0.001, momentum=0.9)
+2026-08-18 10:38:24,546 - INFO - Learning Rate Scheduler: StepLR (step_size=10, gamma=0.5)
+2026-08-18 10:38:24,547 - INFO - 
+--- Starting Training ---
+2026-08-18 10:38:24,547 - INFO - 
+Epoch 1/1
+2026-08-18 10:38:24,547 - INFO - Learning Rate: 0.001000
+2026-08-18 10:38:27,427 - ERROR - Error loading sample 0: No bounding boxes were found in the sample 1_page_1
+2026-08-18 10:38:27,431 - ERROR - Training error: Caught ValueError in DataLoader worker process 0.
+Original Traceback (most recent call last):
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torchvision\transforms\v2\_utils.py", line 163, in get_bounding_boxes
+    return next(inpt for inpt in flat_inputs if isinstance(inpt, tv_tensors.BoundingBoxes))
+StopIteration
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\utils\data\_utils\worker.py", line 374, in _worker_loop
+    data = fetcher.fetch(index)  # type: ignore[possibly-undefined]
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\utils\data\_utils\fetch.py", line 54, in fetch
+    data = [self.dataset[idx] for idx in possibly_batched_index]
+            ~~~~~~~~~~~~^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\Python code\model_training\training.py", line 181, in __getitem__
+    image, target = self.transform(image, target)
+                    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\nn\modules\module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\nn\modules\module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torchvision\transforms\v2\_container.py", line 52, in forward
+    outputs = transform(*inputs)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\Python code\model_training\training.py", line 201, in __call__
+    return transforms.SanitizeBoundingBoxes()(image, target)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\nn\modules\module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\nn\modules\module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torchvision\transforms\v2\_misc.py", line 440, in forward
+    boxes = get_bounding_boxes(flat_inputs)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torchvision\transforms\v2\_utils.py", line 165, in get_bounding_boxes
+    raise ValueError("No bounding boxes were found in the sample")
+ValueError: No bounding boxes were found in the sample
+Traceback (most recent call last):
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\Python code\model_training\training.py", line 358, in main
+    train_loss = train_one_epoch(model, train_loader, optimizer, Config.DEVICE, epoch, Config.NUM_EPOCHS)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\Python code\model_training\training.py", line 258, in train_one_epoch
+    for batch_idx, (images, targets) in enumerate(data_loader):
+                                        ~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\utils\data\dataloader.py", line 725, in __next__
+    data = self._next_data()
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\utils\data\dataloader.py", line 1529, in _next_data
+    return self._process_data(data, worker_id)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\utils\data\dataloader.py", line 1567, in _process_data
+    data.reraise()
+    ~~~~~~~~~~~~^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\_utils.py", line 794, in reraise
+    raise exception
+ValueError: Caught ValueError in DataLoader worker process 0.
+Original Traceback (most recent call last):
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torchvision\transforms\v2\_utils.py", line 163, in get_bounding_boxes
+    return next(inpt for inpt in flat_inputs if isinstance(inpt, tv_tensors.BoundingBoxes))
+StopIteration
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\utils\data\_utils\worker.py", line 374, in _worker_loop
+    data = fetcher.fetch(index)  # type: ignore[possibly-undefined]
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\utils\data\_utils\fetch.py", line 54, in fetch
+    data = [self.dataset[idx] for idx in possibly_batched_index]
+            ~~~~~~~~~~~~^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\Python code\model_training\training.py", line 181, in __getitem__
+    image, target = self.transform(image, target)
+                    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\nn\modules\module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\nn\modules\module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torchvision\transforms\v2\_container.py", line 52, in forward
+    outputs = transform(*inputs)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\Python code\model_training\training.py", line 201, in __call__
+    return transforms.SanitizeBoundingBoxes()(image, target)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\nn\modules\module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\nn\modules\module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torchvision\transforms\v2\_misc.py", line 440, in forward
+    boxes = get_bounding_boxes(flat_inputs)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torchvision\transforms\v2\_utils.py", line 165, in get_bounding_boxes
+    raise ValueError("No bounding boxes were found in the sample")
+ValueError: No bounding boxes were found in the sample
+
+2026-08-18 10:39:19,431 - INFO - ============================================================
+2026-08-18 10:39:19,431 - INFO - Starting SSD300 Training for Signature Detection
+2026-08-18 10:39:19,432 - INFO - ============================================================
+2026-08-18 10:39:19,432 - INFO - Device: cpu
+2026-08-18 10:39:19,432 - INFO - Image Directory: C:\Users\mkman\OneDrive\Documents\Deepa_tech\Signatrure_images\image_signatures
+2026-08-18 10:39:19,432 - INFO - XML Directory: C:\Users\mkman\OneDrive\Documents\Deepa_tech\Signatrure_images\annotated_data
+2026-08-18 10:39:19,433 - INFO - 
+--- Loading Dataset ---
+2026-08-18 10:39:19,434 - INFO - Dataset initialized with 1 samples
+2026-08-18 10:39:19,434 - INFO - Total training samples: 1
+2026-08-18 10:39:19,434 - INFO - Train batches: 1
+2026-08-18 10:39:19,434 - INFO - 
+--- Creating Model ---
+2026-08-18 10:39:19,435 - INFO - Creating SSD300 model with 2 classes
+2026-08-18 10:39:20,376 - INFO - 
+--- Setting up Optimizer ---
+2026-08-18 10:39:20,377 - INFO - Optimizer: SGD (lr=0.001, momentum=0.9)
+2026-08-18 10:39:20,377 - INFO - Learning Rate Scheduler: StepLR (step_size=10, gamma=0.5)
+2026-08-18 10:39:20,377 - INFO - 
+--- Starting Training ---
+2026-08-18 10:39:20,378 - INFO - 
+Epoch 1/1
+2026-08-18 10:39:20,378 - INFO - Learning Rate: 0.001000
+2026-08-18 10:39:23,238 - ERROR - Error loading sample 0: No bounding boxes were found in the sample 1_page_1
+2026-08-18 10:39:23,244 - ERROR - Training error: Caught ValueError in DataLoader worker process 0.
+Original Traceback (most recent call last):
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torchvision\transforms\v2\_utils.py", line 163, in get_bounding_boxes
+    return next(inpt for inpt in flat_inputs if isinstance(inpt, tv_tensors.BoundingBoxes))
+StopIteration
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\utils\data\_utils\worker.py", line 374, in _worker_loop
+    data = fetcher.fetch(index)  # type: ignore[possibly-undefined]
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\utils\data\_utils\fetch.py", line 54, in fetch
+    data = [self.dataset[idx] for idx in possibly_batched_index]
+            ~~~~~~~~~~~~^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\Python code\model_training\training.py", line 181, in __getitem__
+    image, target = self.transform(image, target)
+                    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\nn\modules\module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\nn\modules\module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torchvision\transforms\v2\_container.py", line 52, in forward
+    outputs = transform(*inputs)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\Python code\model_training\training.py", line 201, in __call__
+    return transforms.SanitizeBoundingBoxes()(image, target)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\nn\modules\module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\nn\modules\module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torchvision\transforms\v2\_misc.py", line 440, in forward
+    boxes = get_bounding_boxes(flat_inputs)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torchvision\transforms\v2\_utils.py", line 165, in get_bounding_boxes
+    raise ValueError("No bounding boxes were found in the sample")
+ValueError: No bounding boxes were found in the sample
+Traceback (most recent call last):
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\Python code\model_training\training.py", line 358, in main
+    train_loss = train_one_epoch(model, train_loader, optimizer, Config.DEVICE, epoch, Config.NUM_EPOCHS)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\Python code\model_training\training.py", line 258, in train_one_epoch
+    for batch_idx, (images, targets) in enumerate(data_loader):
+                                        ~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\utils\data\dataloader.py", line 725, in __next__
+    data = self._next_data()
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\utils\data\dataloader.py", line 1529, in _next_data
+    return self._process_data(data, worker_id)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\utils\data\dataloader.py", line 1567, in _process_data
+    data.reraise()
+    ~~~~~~~~~~~~^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\_utils.py", line 794, in reraise
+    raise exception
+ValueError: Caught ValueError in DataLoader worker process 0.
+Original Traceback (most recent call last):
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torchvision\transforms\v2\_utils.py", line 163, in get_bounding_boxes
+    return next(inpt for inpt in flat_inputs if isinstance(inpt, tv_tensors.BoundingBoxes))
+StopIteration
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\utils\data\_utils\worker.py", line 374, in _worker_loop
+    data = fetcher.fetch(index)  # type: ignore[possibly-undefined]
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\utils\data\_utils\fetch.py", line 54, in fetch
+    data = [self.dataset[idx] for idx in possibly_batched_index]
+            ~~~~~~~~~~~~^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\Python code\model_training\training.py", line 181, in __getitem__
+    image, target = self.transform(image, target)
+                    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\nn\modules\module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\nn\modules\module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torchvision\transforms\v2\_container.py", line 52, in forward
+    outputs = transform(*inputs)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\Python code\model_training\training.py", line 201, in __call__
+    return transforms.SanitizeBoundingBoxes()(image, target)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\nn\modules\module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\nn\modules\module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torchvision\transforms\v2\_misc.py", line 440, in forward
+    boxes = get_bounding_boxes(flat_inputs)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torchvision\transforms\v2\_utils.py", line 165, in get_bounding_boxes
+    raise ValueError("No bounding boxes were found in the sample")
+ValueError: No bounding boxes were found in the sample
+
+2026-08-18 10:39:27,952 - INFO - ============================================================
+2026-08-18 10:39:27,952 - INFO - Starting SSD300 Training for Signature Detection
+2026-08-18 10:39:27,953 - INFO - ============================================================
+2026-08-18 10:39:27,953 - INFO - Device: cpu
+2026-08-18 10:39:27,953 - INFO - Image Directory: C:\Users\mkman\OneDrive\Documents\Deepa_tech\Signatrure_images\image_signatures
+2026-08-18 10:39:27,953 - INFO - XML Directory: C:\Users\mkman\OneDrive\Documents\Deepa_tech\Signatrure_images\annotated_data
+2026-08-18 10:39:27,954 - INFO - 
+--- Loading Dataset ---
+2026-08-18 10:39:27,955 - INFO - Dataset initialized with 1 samples
+2026-08-18 10:39:27,955 - INFO - Total training samples: 1
+2026-08-18 10:39:27,955 - INFO - Train batches: 1
+2026-08-18 10:39:27,955 - INFO - 
+--- Creating Model ---
+2026-08-18 10:39:27,956 - INFO - Creating SSD300 model with 2 classes
+2026-08-18 10:39:28,927 - INFO - 
+--- Setting up Optimizer ---
+2026-08-18 10:39:28,928 - INFO - Optimizer: SGD (lr=0.001, momentum=0.9)
+2026-08-18 10:39:28,928 - INFO - Learning Rate Scheduler: StepLR (step_size=10, gamma=0.5)
+2026-08-18 10:39:28,929 - INFO - 
+--- Starting Training ---
+2026-08-18 10:39:28,929 - INFO - 
+Epoch 1/1
+2026-08-18 10:39:28,929 - INFO - Learning Rate: 0.001000
+2026-08-18 10:39:31,799 - ERROR - Error loading sample 0: No bounding boxes were found in the sample 1_page_1
+2026-08-18 10:39:31,803 - ERROR - Training error: Caught ValueError in DataLoader worker process 0.
+Original Traceback (most recent call last):
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torchvision\transforms\v2\_utils.py", line 163, in get_bounding_boxes
+    return next(inpt for inpt in flat_inputs if isinstance(inpt, tv_tensors.BoundingBoxes))
+StopIteration
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\utils\data\_utils\worker.py", line 374, in _worker_loop
+    data = fetcher.fetch(index)  # type: ignore[possibly-undefined]
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\utils\data\_utils\fetch.py", line 54, in fetch
+    data = [self.dataset[idx] for idx in possibly_batched_index]
+            ~~~~~~~~~~~~^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\Python code\model_training\training.py", line 181, in __getitem__
+    image, target = self.transform(image, target)
+                    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\nn\modules\module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\nn\modules\module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torchvision\transforms\v2\_container.py", line 52, in forward
+    outputs = transform(*inputs)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\Python code\model_training\training.py", line 201, in __call__
+    return transforms.SanitizeBoundingBoxes()(image, target)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\nn\modules\module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\nn\modules\module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torchvision\transforms\v2\_misc.py", line 440, in forward
+    boxes = get_bounding_boxes(flat_inputs)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torchvision\transforms\v2\_utils.py", line 165, in get_bounding_boxes
+    raise ValueError("No bounding boxes were found in the sample")
+ValueError: No bounding boxes were found in the sample
+Traceback (most recent call last):
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\Python code\model_training\training.py", line 358, in main
+    train_loss = train_one_epoch(model, train_loader, optimizer, Config.DEVICE, epoch, Config.NUM_EPOCHS)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\Python code\model_training\training.py", line 258, in train_one_epoch
+    for batch_idx, (images, targets) in enumerate(data_loader):
+                                        ~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\utils\data\dataloader.py", line 725, in __next__
+    data = self._next_data()
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\utils\data\dataloader.py", line 1529, in _next_data
+    return self._process_data(data, worker_id)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\utils\data\dataloader.py", line 1567, in _process_data
+    data.reraise()
+    ~~~~~~~~~~~~^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\_utils.py", line 794, in reraise
+    raise exception
+ValueError: Caught ValueError in DataLoader worker process 0.
+Original Traceback (most recent call last):
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torchvision\transforms\v2\_utils.py", line 163, in get_bounding_boxes
+    return next(inpt for inpt in flat_inputs if isinstance(inpt, tv_tensors.BoundingBoxes))
+StopIteration
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\utils\data\_utils\worker.py", line 374, in _worker_loop
+    data = fetcher.fetch(index)  # type: ignore[possibly-undefined]
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\utils\data\_utils\fetch.py", line 54, in fetch
+    data = [self.dataset[idx] for idx in possibly_batched_index]
+            ~~~~~~~~~~~~^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\Python code\model_training\training.py", line 181, in __getitem__
+    image, target = self.transform(image, target)
+                    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\nn\modules\module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\nn\modules\module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torchvision\transforms\v2\_container.py", line 52, in forward
+    outputs = transform(*inputs)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\Python code\model_training\training.py", line 201, in __call__
+    return transforms.SanitizeBoundingBoxes()(image, target)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\nn\modules\module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\nn\modules\module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torchvision\transforms\v2\_misc.py", line 440, in forward
+    boxes = get_bounding_boxes(flat_inputs)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torchvision\transforms\v2\_utils.py", line 165, in get_bounding_boxes
+    raise ValueError("No bounding boxes were found in the sample")
+ValueError: No bounding boxes were found in the sample
+
+2026-08-18 10:40:56,288 - INFO - ============================================================
+2026-08-18 10:40:56,289 - INFO - Starting SSD300 Training for Signature Detection
+2026-08-18 10:40:56,289 - INFO - ============================================================
+2026-08-18 10:40:56,289 - INFO - Device: cpu
+2026-08-18 10:40:56,290 - INFO - Image Directory: C:\Users\mkman\OneDrive\Documents\Deepa_tech\Signatrure_images\image_signatures
+2026-08-18 10:40:56,290 - INFO - XML Directory: C:\Users\mkman\OneDrive\Documents\Deepa_tech\Signatrure_images\annotated_data
+2026-08-18 10:40:56,290 - INFO - 
+--- Loading Dataset ---
+2026-08-18 10:40:56,291 - INFO - Dataset initialized with 1 samples
+2026-08-18 10:40:56,292 - INFO - Total training samples: 1
+2026-08-18 10:40:56,292 - INFO - Train batches: 1
+2026-08-18 10:40:56,292 - INFO - 
+--- Creating Model ---
+2026-08-18 10:40:56,292 - INFO - Creating SSD300 model with 2 classes
+2026-08-18 10:40:57,310 - INFO - 
+--- Setting up Optimizer ---
+2026-08-18 10:40:57,311 - INFO - Optimizer: SGD (lr=0.001, momentum=0.9)
+2026-08-18 10:40:57,311 - INFO - Learning Rate Scheduler: StepLR (step_size=10, gamma=0.5)
+2026-08-18 10:40:57,311 - INFO - 
+--- Starting Training ---
+2026-08-18 10:40:57,311 - INFO - 
+Epoch 1/1
+2026-08-18 10:40:57,311 - INFO - Learning Rate: 0.001000
+2026-08-18 10:41:00,163 - ERROR - Error loading sample 0: No bounding boxes were found in the sample 1_page_1
+2026-08-18 10:41:00,167 - ERROR - Training error: Caught ValueError in DataLoader worker process 0.
+Original Traceback (most recent call last):
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torchvision\transforms\v2\_utils.py", line 163, in get_bounding_boxes
+    return next(inpt for inpt in flat_inputs if isinstance(inpt, tv_tensors.BoundingBoxes))
+StopIteration
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\utils\data\_utils\worker.py", line 374, in _worker_loop
+    data = fetcher.fetch(index)  # type: ignore[possibly-undefined]
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\utils\data\_utils\fetch.py", line 54, in fetch
+    data = [self.dataset[idx] for idx in possibly_batched_index]
+            ~~~~~~~~~~~~^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\Python code\model_training\training.py", line 182, in __getitem__
+    image, target = self.transform(image, target)
+                    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\nn\modules\module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\nn\modules\module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torchvision\transforms\v2\_container.py", line 52, in forward
+    outputs = transform(*inputs)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\Python code\model_training\training.py", line 202, in __call__
+    return transforms.SanitizeBoundingBoxes()(image, target)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\nn\modules\module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\nn\modules\module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torchvision\transforms\v2\_misc.py", line 440, in forward
+    boxes = get_bounding_boxes(flat_inputs)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torchvision\transforms\v2\_utils.py", line 165, in get_bounding_boxes
+    raise ValueError("No bounding boxes were found in the sample")
+ValueError: No bounding boxes were found in the sample
+Traceback (most recent call last):
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\Python code\model_training\training.py", line 359, in main
+    train_loss = train_one_epoch(model, train_loader, optimizer, Config.DEVICE, epoch, Config.NUM_EPOCHS)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\Python code\model_training\training.py", line 259, in train_one_epoch
+    for batch_idx, (images, targets) in enumerate(data_loader):
+                                        ~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\utils\data\dataloader.py", line 725, in __next__
+    data = self._next_data()
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\utils\data\dataloader.py", line 1529, in _next_data
+    return self._process_data(data, worker_id)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\utils\data\dataloader.py", line 1567, in _process_data
+    data.reraise()
+    ~~~~~~~~~~~~^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\_utils.py", line 794, in reraise
+    raise exception
+ValueError: Caught ValueError in DataLoader worker process 0.
+Original Traceback (most recent call last):
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torchvision\transforms\v2\_utils.py", line 163, in get_bounding_boxes
+    return next(inpt for inpt in flat_inputs if isinstance(inpt, tv_tensors.BoundingBoxes))
+StopIteration
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\utils\data\_utils\worker.py", line 374, in _worker_loop
+    data = fetcher.fetch(index)  # type: ignore[possibly-undefined]
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\utils\data\_utils\fetch.py", line 54, in fetch
+    data = [self.dataset[idx] for idx in possibly_batched_index]
+            ~~~~~~~~~~~~^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\Python code\model_training\training.py", line 182, in __getitem__
+    image, target = self.transform(image, target)
+                    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\nn\modules\module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\nn\modules\module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torchvision\transforms\v2\_container.py", line 52, in forward
+    outputs = transform(*inputs)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\Python code\model_training\training.py", line 202, in __call__
+    return transforms.SanitizeBoundingBoxes()(image, target)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\nn\modules\module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\nn\modules\module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torchvision\transforms\v2\_misc.py", line 440, in forward
+    boxes = get_bounding_boxes(flat_inputs)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torchvision\transforms\v2\_utils.py", line 165, in get_bounding_boxes
+    raise ValueError("No bounding boxes were found in the sample")
+ValueError: No bounding boxes were found in the sample
+
+2026-08-18 10:43:44,897 - INFO - ============================================================
+2026-08-18 10:43:44,897 - INFO - Starting SSD300 Training for Signature Detection
+2026-08-18 10:43:44,897 - INFO - ============================================================
+2026-08-18 10:43:44,898 - INFO - Device: cpu
+2026-08-18 10:43:44,898 - INFO - Image Directory: C:\Users\mkman\OneDrive\Documents\Deepa_tech\Signatrure_images\image_signatures
+2026-08-18 10:43:44,898 - INFO - XML Directory: C:\Users\mkman\OneDrive\Documents\Deepa_tech\Signatrure_images\annotated_data
+2026-08-18 10:43:44,899 - INFO - 
+--- Loading Dataset ---
+2026-08-18 10:43:44,899 - INFO - Dataset initialized with 1 samples
+2026-08-18 10:43:44,900 - INFO - Total training samples: 1
+2026-08-18 10:43:44,900 - INFO - Train batches: 1
+2026-08-18 10:43:44,900 - INFO - 
+--- Creating Model ---
+2026-08-18 10:43:44,900 - INFO - Creating SSD300 model with 2 classes
+2026-08-18 10:43:45,888 - INFO - 
+--- Setting up Optimizer ---
+2026-08-18 10:43:45,889 - INFO - Optimizer: SGD (lr=0.001, momentum=0.9)
+2026-08-18 10:43:45,889 - INFO - Learning Rate Scheduler: StepLR (step_size=10, gamma=0.5)
+2026-08-18 10:43:45,889 - INFO - 
+--- Starting Training ---
+2026-08-18 10:43:45,889 - INFO - 
+Epoch 1/1
+2026-08-18 10:43:45,889 - INFO - Learning Rate: 0.001000
+2026-08-18 10:43:48,762 - ERROR - Error loading sample 0: No bounding boxes were found in the sample 1_page_1
+2026-08-18 10:43:48,767 - ERROR - Training error: Caught ValueError in DataLoader worker process 0.
+Original Traceback (most recent call last):
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torchvision\transforms\v2\_utils.py", line 163, in get_bounding_boxes
+    return next(inpt for inpt in flat_inputs if isinstance(inpt, tv_tensors.BoundingBoxes))
+StopIteration
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\utils\data\_utils\worker.py", line 374, in _worker_loop
+    data = fetcher.fetch(index)  # type: ignore[possibly-undefined]
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\utils\data\_utils\fetch.py", line 54, in fetch
+    data = [self.dataset[idx] for idx in possibly_batched_index]
+            ~~~~~~~~~~~~^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\Python code\model_training\training.py", line 182, in __getitem__
+    image, target = self.transform(image, target)
+                    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\nn\modules\module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\nn\modules\module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torchvision\transforms\v2\_container.py", line 52, in forward
+    outputs = transform(*inputs)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\Python code\model_training\training.py", line 226, in __call__
+    return transforms.SanitizeBoundingBoxes()(image, target)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\nn\modules\module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\nn\modules\module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torchvision\transforms\v2\_misc.py", line 440, in forward
+    boxes = get_bounding_boxes(flat_inputs)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torchvision\transforms\v2\_utils.py", line 165, in get_bounding_boxes
+    raise ValueError("No bounding boxes were found in the sample")
+ValueError: No bounding boxes were found in the sample
+Traceback (most recent call last):
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\Python code\model_training\training.py", line 383, in main
+    train_loss = train_one_epoch(model, train_loader, optimizer, Config.DEVICE, epoch, Config.NUM_EPOCHS)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\Python code\model_training\training.py", line 283, in train_one_epoch
+    for batch_idx, (images, targets) in enumerate(data_loader):
+                                        ~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\utils\data\dataloader.py", line 725, in __next__
+    data = self._next_data()
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\utils\data\dataloader.py", line 1529, in _next_data
+    return self._process_data(data, worker_id)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\utils\data\dataloader.py", line 1567, in _process_data
+    data.reraise()
+    ~~~~~~~~~~~~^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\_utils.py", line 794, in reraise
+    raise exception
+ValueError: Caught ValueError in DataLoader worker process 0.
+Original Traceback (most recent call last):
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torchvision\transforms\v2\_utils.py", line 163, in get_bounding_boxes
+    return next(inpt for inpt in flat_inputs if isinstance(inpt, tv_tensors.BoundingBoxes))
+StopIteration
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\utils\data\_utils\worker.py", line 374, in _worker_loop
+    data = fetcher.fetch(index)  # type: ignore[possibly-undefined]
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\utils\data\_utils\fetch.py", line 54, in fetch
+    data = [self.dataset[idx] for idx in possibly_batched_index]
+            ~~~~~~~~~~~~^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\Python code\model_training\training.py", line 182, in __getitem__
+    image, target = self.transform(image, target)
+                    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\nn\modules\module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\nn\modules\module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torchvision\transforms\v2\_container.py", line 52, in forward
+    outputs = transform(*inputs)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\Python code\model_training\training.py", line 226, in __call__
+    return transforms.SanitizeBoundingBoxes()(image, target)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\nn\modules\module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torch\nn\modules\module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torchvision\transforms\v2\_misc.py", line 440, in forward
+    boxes = get_bounding_boxes(flat_inputs)
+  File "C:\Users\mkman\OneDrive\Documents\Deepa_tech\ssd_env_new\Lib\site-packages\torchvision\transforms\v2\_utils.py", line 165, in get_bounding_boxes
+    raise ValueError("No bounding boxes were found in the sample")
+ValueError: No bounding boxes were found in the sample
+
